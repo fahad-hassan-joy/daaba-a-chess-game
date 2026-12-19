@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daaba – Chess</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="pc-base" d="M24 90h52v-5c0-4-3-7-8-8H32c-5 1-8 4-8 8z"/>
+<symbol id="pc-p" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M38 77c2-16 5-24 9-30h6c4 6 7 14 9 30z"/><rect x="35" y="46" width="30" height="7" rx="3.5"/><circle cx="50" cy="32" r="12"/></symbol>
+<symbol id="pc-r" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M35 77l3-34h24l3 34z"/><rect x="31" y="38" width="38" height="8" rx="2"/><path d="M32 38V20H41V27H46V20H54V27H59V20H68V38Z"/></symbol>
+<symbol id="pc-n" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M30 77C30 64 32 55 42 47C36 48 31 53 27 52C23 50 24 45 27 42L38 28L40 17L47 24C62 25 74 42 72 77Z"/><path d="M47 26C56 32 62 46 62 68" fill="none" stroke="currentColor" opacity=".5"/><circle cx="40" cy="35" r="2.4" fill="currentColor" stroke="none"/><circle cx="28" cy="46" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pc-b" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M39 77c1-12 3-20 6-27h10c3 7 5 15 6 27z"/><rect x="36" y="48" width="28" height="6" rx="3"/><path d="M50 15C63 26 66 38 58 47H42C34 38 37 26 50 15Z"/><circle cx="50" cy="12" r="4.5"/><path d="M50 26v10M45 31h10" fill="none" stroke="currentColor"/></symbol>
+<symbol id="pc-q" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M34 77L25 33L37 52L38 26L47 50L50 22L53 50L62 26L63 52L75 33L66 77Z"/><rect x="32" y="66" width="36" height="8" rx="3"/><circle cx="25" cy="31" r="4"/><circle cx="38" cy="24" r="4"/><circle cx="50" cy="20" r="4.5"/><circle cx="62" cy="24" r="4"/><circle cx="75" cy="31" r="4"/></symbol>
+<symbol id="pc-k" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M36 77C31 64 33 54 41 46H59C67 54 69 64 64 77Z"/><rect x="35" y="43" width="30" height="7" rx="3.5"/><path d="M38 45C34 38 36 31 44 29H56C64 31 66 38 62 45Z"/><path d="M47 6h6v6h6v6h-6v11h-6V18h-6v-6h6z"/></symbol>
+</defs></svg>
+<h1>Daaba</h1>
+<div class="tabs" role="tablist">
+<button id="t-ai" class="on">vs Computer</button><button id="t-local">Same device</button><button id="t-online">Hotspot / Online</button>
+</div>
+<div class="opts" id="aiopts">
+<label>You play <select id="side"><option value="w">White</option><option value="b">Black</option></select></label>
+<label>Level <select id="lvl"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></label>
+</div>
+<div id="online">
+<p id="ohelp">One player taps Create game and sends the code to a friend. The friend taps Join game and sends back a reply code.</p>
+<div class="row"><button class="btn p" id="bcreate">Create game (White)</button><button class="btn" id="bjoin">Join game (Black)</button></div>
+<div id="hostbox" class="hid"><p>1. Send this code to your friend:</p><textarea id="offer" readonly></textarea><button class="btn" data-copy="offer">Copy code</button>
+<p>2. Paste your friend's reply code here:</p><textarea id="ansIn"></textarea><button class="btn p" id="bconnect">Connect</button></div>
+<div id="guestbox" class="hid"><p>1. Paste your friend's code here:</p><textarea id="offerIn"></textarea><button class="btn p" id="bmake">Make reply code</button>
+<p>2. Send this reply code to your friend:</p><textarea id="answer" readonly></textarea><button class="btn" data-copy="answer">Copy code</button></div>
+</div>
+<div id="status"></div>
+<div id="board" aria-label="Chess board"></div>
+<div class="row"><button class="btn" id="undo">Undo</button><button class="btn" id="tbtn">Colors</button><button class="btn p" id="new">New game</button></div>
+<div id="theme" class="hid">
+<div class="presets" id="presets"></div>
+<div class="pick"><label>Light squares <input type="color" id="cLight"></label><label>Dark squares <input type="color" id="cDark"></label><label>Highlight <input type="color" id="cHi"></label></div>
+<div class="row"><button class="btn" id="treset">Reset colors</button></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
