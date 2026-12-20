@@ -46,6 +46,9 @@ Then open `http://localhost:8000` in your browser.
 - ⚠️ *Tip:* Some mobile hotspots enable "AP Isolation," which blocks devices from talking to each other. If connection fails, use **Same Device Mode** instead.
 
 ---
+## 📸 Screenshots
+
+![daaba a chess game Screenshot 1](<Screenshot of daaba a chess game.png>)
 
 ## 📂 Project Structure
 
