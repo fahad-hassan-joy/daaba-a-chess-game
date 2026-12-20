@@ -48,7 +48,7 @@ Then open `http://localhost:8000` in your browser.
 ---
 ## 📸 Screenshots
 
-![daaba a chess game Screenshot 1](<Screenshot of daaba .png>)
+![daaba Screenshot 1](<Screenshot of daaba .png>)
 
 ## 📂 Project Structure
 
