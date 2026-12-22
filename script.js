@@ -201,16 +201,15 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
 });
 
 const PRESETS=[
-{n:'Black and white',l:'#ffffff',d:'#000000',h:'#f2b84b'},
-{n:'Classic wood',l:'#f0d9b5',d:'#b58863',h:'#d9a600'},
-{n:'Forest',l:'#eeeed2',d:'#769656',h:'#f5c400'},
-{n:'Ocean',l:'#dee3e6',d:'#8ca2ad',h:'#1f8fd0'},
-{n:'Slate',l:'#e9ddc3',d:'#5d7b8d',h:'#f2b84b'},
-{n:'Rose',l:'#fbe4ea',d:'#c4577a',h:'#7a2bd1'},
-{n:'Midnight',l:'#6c7a99',d:'#1b2338',h:'#f2b84b'}
-];
-let theme={...PRESETS[2]};
-try{const saved=localStorage.getItem('daaba-theme');if(saved)theme=Object.assign(theme,JSON.parse(saved))}catch(e){}
+  {n:'Chess.com Green',l:'#eeeed2',d:'#769656',h:'#f6d365',a:'#81b64c'},
+  {n:'Classic Wood',l:'#f0d9b5',d:'#b58863',h:'#e7c45a',a:'#d9a441'},
+  {n:'Tournament Blue',l:'#e8edf3',d:'#718da8',h:'#f1c75b',a:'#4b83b8'},
+  {n:'Walnut',l:'#f1dfc2',d:'#986b4b',h:'#e9b94f',a:'#c58b4b'},
+  {n:'Midnight',l:'#c8d2df',d:'#53647c',h:'#e8c35a',a:'#8da9d5'},
+  {n:'Rosewood',l:'#f4e3e5',d:'#b97883',h:'#e8c16b',a:'#c16b7b'}
+]
+let theme={...PRESETS[0]};
+try{const saved=localStorage.getItem('daaba-theme-v2');if(saved)theme=Object.assign(theme,JSON.parse(saved))}catch(e){}
 function lum(hex){
   const c=[1,3,5].map(i=>{const v=parseInt(hex.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
   return .2126*c[0]+.7152*c[1]+.0722*c[2];
@@ -220,15 +219,15 @@ function applyTheme(save){
   st.setProperty('--light',theme.l);
   st.setProperty('--dark',theme.d);
   st.setProperty('--hl',theme.h);
-  st.setProperty('--accent',theme.a||'#d9a441');
+  st.setProperty('--accent',theme.a||'#81b64c');
   st.setProperty('--coL',lum(theme.l)>.4?'#000':'#fff');
   st.setProperty('--coD',lum(theme.d)>.4?'#000':'#fff');
-  $('cLight').value=theme.l;$('cDark').value=theme.d;$('cHi').value=theme.h;$('cAccent').value=theme.a||'#d9a441';
+  $('cLight').value=theme.l;$('cDark').value=theme.d;$('cHi').value=theme.h;$('cAccent').value=theme.a||'#81b64c';
   document.querySelectorAll('.pre').forEach((b,i)=>{
     const p=PRESETS[i];
-    b.classList.toggle('on',p.l===theme.l&&p.d===theme.d&&p.h===theme.h);
+    b.classList.toggle('on',p.l===theme.l&&p.d===theme.d&&p.h===theme.h&&(p.a||'#d9a441')===(theme.a||'#81b64c'));
   });
-  if(save){try{localStorage.setItem('daaba-theme',JSON.stringify(theme))}catch(e){}}
+  if(save){try{localStorage.setItem('daaba-theme-v2',JSON.stringify(theme))}catch(e){}}
 }
 PRESETS.forEach(p=>{
   const b=document.createElement('button');
