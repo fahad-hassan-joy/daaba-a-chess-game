@@ -244,3 +244,4 @@ $('tbtn').onclick=()=>$('theme').classList.toggle('hid');
 applyTheme(false);
 
 setMode('ai');
+
