@@ -2,47 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Daaba – Chess</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Daaba — a modern chess game. Play against the computer or a friend.">
+<title>Daaba — Chess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<path id="pc-base" d="M24 90h52v-5c0-4-3-7-8-8H32c-5 1-8 4-8 8z"/>
-<symbol id="pc-p" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M38 77c2-16 5-24 9-30h6c4 6 7 14 9 30z"/><rect x="35" y="46" width="30" height="7" rx="3.5"/><circle cx="50" cy="32" r="12"/></symbol>
-<symbol id="pc-r" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M35 77l3-34h24l3 34z"/><rect x="31" y="38" width="38" height="8" rx="2"/><path d="M32 38V20H41V27H46V20H54V27H59V20H68V38Z"/></symbol>
-<symbol id="pc-n" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M30 77C30 64 32 55 42 47C36 48 31 53 27 52C23 50 24 45 27 42L38 28L40 17L47 24C62 25 74 42 72 77Z"/><path d="M47 26C56 32 62 46 62 68" fill="none" stroke="currentColor" opacity=".5"/><circle cx="40" cy="35" r="2.4" fill="currentColor" stroke="none"/><circle cx="28" cy="46" r="1.6" fill="currentColor" stroke="none"/></symbol>
-<symbol id="pc-b" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M39 77c1-12 3-20 6-27h10c3 7 5 15 6 27z"/><rect x="36" y="48" width="28" height="6" rx="3"/><path d="M50 15C63 26 66 38 58 47H42C34 38 37 26 50 15Z"/><circle cx="50" cy="12" r="4.5"/><path d="M50 26v10M45 31h10" fill="none" stroke="currentColor"/></symbol>
-<symbol id="pc-q" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M34 77L25 33L37 52L38 26L47 50L50 22L53 50L62 26L63 52L75 33L66 77Z"/><rect x="32" y="66" width="36" height="8" rx="3"/><circle cx="25" cy="31" r="4"/><circle cx="38" cy="24" r="4"/><circle cx="50" cy="20" r="4.5"/><circle cx="62" cy="24" r="4"/><circle cx="75" cy="31" r="4"/></symbol>
-<symbol id="pc-k" viewBox="0 0 100 100"><use href="#pc-base"/><path d="M36 77C31 64 33 54 41 46H59C67 54 69 64 64 77Z"/><rect x="35" y="43" width="30" height="7" rx="3.5"/><path d="M38 45C34 38 36 31 44 29H56C64 31 66 38 62 45Z"/><path d="M47 6h6v6h6v6h-6v11h-6V18h-6v-6h6z"/></symbol>
-</defs></svg>
-<h1>Daaba</h1>
-<div class="tabs" role="tablist">
-<button id="t-ai" class="on">vs Computer</button><button id="t-local">Same device</button><button id="t-online">Hotspot / Online</button>
-</div>
-<div class="opts" id="aiopts">
-<label>You play <select id="side"><option value="w">White</option><option value="b">Black</option></select></label>
-<label>Level <select id="lvl"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></label>
-</div>
-<div id="online">
-<p id="ohelp">One player taps Create game and sends the code to a friend. The friend taps Join game and sends back a reply code.</p>
-<div class="row"><button class="btn p" id="bcreate">Create game (White)</button><button class="btn" id="bjoin">Join game (Black)</button></div>
-<div id="hostbox" class="hid"><p>1. Send this code to your friend:</p><textarea id="offer" readonly></textarea><button class="btn" data-copy="offer">Copy code</button>
-<p>2. Paste your friend's reply code here:</p><textarea id="ansIn"></textarea><button class="btn p" id="bconnect">Connect</button></div>
-<div id="guestbox" class="hid"><p>1. Paste your friend's code here:</p><textarea id="offerIn"></textarea><button class="btn p" id="bmake">Make reply code</button>
-<p>2. Send this reply code to your friend:</p><textarea id="answer" readonly></textarea><button class="btn" data-copy="answer">Copy code</button></div>
-</div>
-<div id="status"></div>
-<div id="board" aria-label="Chess board"></div>
-<div class="row"><button class="btn" id="undo">Undo</button><button class="btn" id="tbtn">Colors</button><button class="btn p" id="new">New game</button></div>
-<div id="theme" class="hid">
-<div class="presets" id="presets"></div>
-<div class="pick"><label>Light squares <input type="color" id="cLight"></label><label>Dark squares <input type="color" id="cDark"></label><label>Highlight <input type="color" id="cHi"></label></div>
-<div class="row"><button class="btn" id="treset">Reset colors</button></div>
-</div>
-
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Daaba home"><span class="brand-mark">D</span><span>daaba<span class="brand-dot">.</span></span></a>
+  <div class="top-actions"><span class="local-pill"><i></i> Local play</span><button class="icon-btn" id="soundBtn" title="Toggle sounds" aria-label="Toggle sounds">♫</button><button class="icon-btn" id="flipBtn" title="Flip board" aria-label="Flip board">⇅</button></div>
+</header>
+<main class="app-shell">
+  <section class="intro"><div><p class="eyebrow">THE ROYAL GAME, REIMAGINED</p><h1>Make your <em>move.</em></h1><p class="sub">A focused chess experience. Challenge the computer, play a friend, and sharpen your game.</p></div><div class="intro-stat"><span class="stat-icon">♞</span><div><strong>64</strong><small>squares. Infinite possibilities.</small></div></div></section>
+  <nav class="tabs" role="tablist" aria-label="Game mode">
+    <button id="t-ai" class="tab on" role="tab" aria-selected="true"><span>♟</span> vs Computer</button>
+    <button id="t-local" class="tab" role="tab" aria-selected="false"><span>♙</span> Same device</button>
+    <button id="t-online" class="tab" role="tab" aria-selected="false"><span>⌁</span> Hotspot / Online</button>
+  </nav>
+  <section class="setup-panel" id="aiopts">
+    <label class="field"><span>You play</span><select id="side"><option value="w">White</option><option value="b">Black</option></select></label>
+    <label class="field"><span>Computer strength</span><select id="lvl"><option value="1">Beginner</option><option value="2" selected>Casual</option><option value="3">Challenging</option><option value="4">Advanced</option></select></label>
+    <label class="field"><span>Time control</span><select id="timeControl"><option value="0">No clock</option><option value="60">1 min · Bullet</option><option value="180">3 min · Blitz</option><option value="300" selected>5 min · Blitz</option><option value="600">10 min · Rapid</option><option value="900">15 min · Rapid</option><option value="1800">30 min · Classical</option></select></label>
+  </section>
+  <section id="online" class="online-panel">
+    <p id="ohelp">One player creates a game and shares the code. The other player joins using that code. Both players need a modern browser.</p>
+    <div class="online-actions"><button class="btn primary" id="bcreate">Create game · White</button><button class="btn" id="bjoin">Join game · Black</button></div>
+    <div id="hostbox" class="code-box hid"><p>1. Send this offer code to your friend</p><textarea id="offer" readonly></textarea><button class="btn" data-copy="offer">Copy offer</button><p>2. Paste your friend's reply code</p><textarea id="ansIn" placeholder="Paste reply code here"></textarea><button class="btn primary" id="bconnect">Connect</button></div>
+    <div id="guestbox" class="code-box hid"><p>1. Paste your friend's offer code</p><textarea id="offerIn" placeholder="Paste offer code here"></textarea><button class="btn primary" id="bmake">Make reply code</button><p>2. Send this reply code to your friend</p><textarea id="answer" readonly></textarea><button class="btn" data-copy="answer">Copy reply</button></div>
+  </section>
+  <section class="game-layout">
+    <div class="board-column">
+      <div class="player-strip opponent"><div class="avatar">♟</div><div class="player-meta"><strong id="opponentName">Daaba Engine</strong><small id="opponentLabel">Computer · Casual</small></div><div class="clock" id="blackClock">05:00</div></div>
+      <div class="board-wrap"><div id="board" aria-label="Chess board"></div></div>
+      <div class="player-strip you"><div class="avatar you-avatar">♙</div><div class="player-meta"><strong id="youName">You</strong><small id="youLabel">White pieces</small></div><div class="clock active" id="whiteClock">05:00</div></div>
+      <div class="status-line"><span class="status-dot"></span><span id="status" aria-live="polite">White to move</span></div>
+    </div>
+    <aside class="side-panel">
+      <div class="panel-head"><div><p class="eyebrow">YOUR MATCH</p><h2>Game room</h2></div><span class="live-tag">LIVE</span></div>
+      <div class="move-head"><span>Move history</span><span id="moveCount">0 moves</span></div>
+      <div id="moveList" class="move-list"><div class="empty-moves">Your moves will appear here.</div></div>
+      <div class="tool-grid">
+        <button class="tool-btn" id="undo"><b>↶</b><span>Undo</span></button>
+        <button class="tool-btn" id="redo"><b>↷</b><span>Redo</span></button>
+        <button class="tool-btn" id="hintBtn"><b>✦</b><span>Hint</span></button>
+        <button class="tool-btn" id="analysisBtn"><b>⌁</b><span>Position</span></button>
+      </div>
+      <div id="hintText" class="feedback hid"></div>
+      <div class="panel-actions"><button class="btn primary" id="new">New game</button><button class="btn" id="pgnBtn">Export PGN</button></div>
+      <button class="text-btn" id="themeToggle">Customize board & appearance <span>＋</span></button>
+      <div id="theme" class="theme-panel hid"><div class="presets" id="presets"></div><div class="pick"><label>Light <input type="color" id="cLight"></label><label>Dark <input type="color" id="cDark"></label><label>Highlight <input type="color" id="cHi"></label></div><div class="theme-bottom"><button class="btn" id="treset">Reset board</button><label class="toggle-label"><input type="checkbox" id="coordsToggle" checked> Coordinates</label></div></div>
+      <div id="analysisBox" class="analysis-box hid"><div class="analysis-title">Position evaluation</div><div class="eval-track"><div id="evalWhite" class="eval-white"></div></div><p id="evalText">Material balance will appear here.</p></div>
+      <div class="note">Moves and preferences are saved on this device only.</div>
+    </aside>
+  </section>
+  <footer><span>DAABA CHESS</span><span>Think ahead. Play well.</span></footer>
+</main>
 <script src="script.js"></script>
+<script src="upgrade.js"></script>
 </body>
 </html>
