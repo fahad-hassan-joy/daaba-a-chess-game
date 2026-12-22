@@ -10,3 +10,16 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,.sq:focus-visib
 @media(max-width:850px){.game-layout{grid-template-columns:minmax(0,1fr) 285px;gap:14px}.intro-stat{display:none}}
 @media(max-width:680px){body{padding:0 12px 22px}.topbar{height:60px}.intro{padding:28px 0 20px}.intro h1{font-size:2.4rem}.tabs{width:100%;justify-content:space-between}.tab{padding:9px 8px;font-size:.72rem}.tab span{margin-right:3px}.setup-panel{gap:9px}.field{flex:1 1 42%;justify-content:space-between}.field select{max-width:58%}.game-layout{grid-template-columns:1fr;gap:12px}.side-panel{order:2}.board-column{order:1}.board-wrap{max-width:none}.move-list{height:130px}.side-panel{padding:14px}.panel-head{margin-bottom:13px}}
 @media(max-width:390px){.tab{font-size:.66rem;padding:9px 5px}.clock{font-size:.88rem;min-width:60px}.player-strip{padding:8px}.field{flex-basis:100%}.field select{max-width:65%}}
+
+/* Centered play area */
+.game-layout{grid-template-columns:minmax(0,660px);justify-content:center;gap:18px}
+.board-column{width:100%;max-width:660px;margin:0 auto}
+.board-wrap{margin:0 auto;max-width:660px}
+.side-panel{width:100%;max-width:660px;margin:0 auto}
+.pc{width:94%;height:94%;filter:drop-shadow(0 2px 1px #0005)}
+.pc svg{stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.pc.w svg{fill:#f8f8f5;stroke:#343b43;color:#343b43;filter:drop-shadow(0 2px 1px #0007)}
+.pc.b svg{fill:#30343a;stroke:#111820;color:#e6e8e8;filter:drop-shadow(0 2px 1px #0008)}
+.pick{gap:12px}
+.pick label{min-width:calc(50% - 8px);justify-content:space-between}
+@media(max-width:680px){.game-layout{grid-template-columns:minmax(0,1fr)}.board-column,.side-panel{max-width:100%}}
