@@ -240,7 +240,7 @@ $('cLight').oninput=e=>{theme.l=e.target.value;applyTheme(true)};
 $('cDark').oninput=e=>{theme.d=e.target.value;applyTheme(true)};
 $('cHi').oninput=e=>{theme.h=e.target.value;applyTheme(true)};
 $('treset').onclick=()=>{theme={...PRESETS[2]};applyTheme(true)};
-$('tbtn').onclick=()=>$('theme').classList.toggle('hid');
+$('themeToggle').onclick=()=>$('theme').classList.toggle('hid');
 applyTheme(false);
 
 setMode('ai');
