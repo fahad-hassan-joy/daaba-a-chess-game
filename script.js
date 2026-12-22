@@ -220,9 +220,10 @@ function applyTheme(save){
   st.setProperty('--light',theme.l);
   st.setProperty('--dark',theme.d);
   st.setProperty('--hl',theme.h);
+  st.setProperty('--accent',theme.a||'#d9a441');
   st.setProperty('--coL',lum(theme.l)>.4?'#000':'#fff');
   st.setProperty('--coD',lum(theme.d)>.4?'#000':'#fff');
-  $('cLight').value=theme.l;$('cDark').value=theme.d;$('cHi').value=theme.h;
+  $('cLight').value=theme.l;$('cDark').value=theme.d;$('cHi').value=theme.h;$('cAccent').value=theme.a||'#d9a441';
   document.querySelectorAll('.pre').forEach((b,i)=>{
     const p=PRESETS[i];
     b.classList.toggle('on',p.l===theme.l&&p.d===theme.d&&p.h===theme.h);
@@ -232,14 +233,15 @@ function applyTheme(save){
 PRESETS.forEach(p=>{
   const b=document.createElement('button');
   b.className='pre';b.title=p.n;b.setAttribute('aria-label',p.n);
-  b.style.background='linear-gradient(135deg,'+p.l+' 50%,'+p.d+' 50%)';
+  b.style.background='linear-gradient(135deg,'+p.l+' 0 33%, '+p.d+' 33% 66%, '+p.a+' 66% 100%)';
   b.onclick=()=>{theme={...p};applyTheme(true)};
   $('presets').appendChild(b);
 });
 $('cLight').oninput=e=>{theme.l=e.target.value;applyTheme(true)};
 $('cDark').oninput=e=>{theme.d=e.target.value;applyTheme(true)};
 $('cHi').oninput=e=>{theme.h=e.target.value;applyTheme(true)};
-$('treset').onclick=()=>{theme={...PRESETS[2]};applyTheme(true)};
+$('cAccent').oninput=e=>{theme.a=e.target.value;applyTheme(true)};
+$('treset').onclick=()=>{theme={...PRESETS[0]};applyTheme(true)};
 $('themeToggle').onclick=()=>$('theme').classList.toggle('hid');
 applyTheme(false);
 
