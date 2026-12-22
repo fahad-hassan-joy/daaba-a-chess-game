@@ -8,7 +8,7 @@
 <title>Daaba — Chess</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -111,25 +111,31 @@
       <div class="panel-actions"><button class="btn primary" id="new">New game</button><button class="btn" id="pgnBtn">Export PGN</button></div>
       <button class="text-btn" id="themeToggle">Customize board & appearance <span>＋</span></button>
       <div id="theme" class="theme-panel hid">
-        <div class="theme-section-title">Optional colour presets</div>
+        <div class="theme-section-title">Ready-made themes</div>
         <div class="presets" id="presets"></div>
-        <div class="theme-section-title">Choose each colour yourself</div>
+        <div class="theme-section-title">Customize your colours</div>
+        <div class="colour-grid">
+          <label>Header <input type="color" id="cHeader" value="#192633"></label>
+          <label>Buttons <input type="color" id="cButton" value="#e7b65b"></label>
+        </div>
         <div class="pick">
-          <label>Background <input type="color" id="cBg" value="#101923"></label>
-          <label>Header <input type="color" id="cHeader" value="#101923"></label>
+          <label>Page background <input type="color" id="cBg" value="#101923"></label>
           <label>Panels <input type="color" id="cPanel" value="#192633"></label>
-          <label>Buttons <input type="color" id="cButton" value="#202f3d"></label>
-          <label>Text <input type="color" id="cText" value="#edf2f5"></label>
-          <label>Chessboard · light <input type="color" id="cLight" value="#f0e5d2"></label>
-          <label>Chessboard · dark <input type="color" id="cDark" value="#78917e"></label>
+          <label>Inner panels <input type="color" id="cPanel2" value="#202f3d"></label>
+          <label>Main text <input type="color" id="cText" value="#edf2f5"></label>
+          <label>Secondary text <input type="color" id="cMute" value="#91a3b1"></label>
+          <label>Accent / buttons <input type="color" id="cAccent" value="#e7b65b"></label>
+          <label>Light squares <input type="color" id="cLight" value="#f0e5d2"></label>
+          <label>Dark squares <input type="color" id="cDark" value="#78917e"></label>
+          <label>Move highlight <input type="color" id="cHi" value="#e7b65b"></label>
           <label>White pieces <input type="color" id="cPieceW" value="#f3f3ef"></label>
           <label>Black pieces <input type="color" id="cPieceB" value="#343b43"></label>
         </div>
         <div class="theme-bottom">
           <button class="btn" id="treset" type="button">Reset original colours</button>
-          <div class="theme-actions"><button class="btn" id="themeCancel" type="button">Cancel</button><button class="btn primary" id="themeSave" type="button">Save colours</button></div>
-        </div>
-        <p class="theme-note" id="themeNote" aria-live="polite">Changes are previewed here. Click Save colours to keep them on this device.</p>
+          <button class="btn primary" id="tsave" type="button">Save colours</button>
+          <button class="btn" id="tcancel" type="button">Cancel</button><label class="toggle-label"><input type="checkbox" id="coordsToggle" checked> Coordinates</label></div>
+        <p class="theme-note">Changes preview live. Press Save colours to keep them on this device.</p>
       </div>
       <div id="analysisBox" class="analysis-box hid"><div class="analysis-title">Position evaluation</div><div class="eval-track"><div id="evalWhite" class="eval-white"></div></div><p id="evalText">Material balance will appear here.</p></div>
       <div class="note">Moves and preferences are saved on this device only.</div>
@@ -137,7 +143,40 @@
   </section>
   <footer><span>DAABA CHESS</span><span>Think ahead. Play well.</span></footer>
 </main>
-<script src="script.js"></script>
-<script src="upgrade.js"></script>
+
+<script>
+(function () {
+  const sources = [
+    'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js',
+    'https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.min.js'
+  ];
+  function loadChess(index) {
+    if (index >= sources.length) {
+      const board = document.getElementById('board');
+      if (board) board.innerHTML = '<div class="load-error">Chess engine could not load. Check your internet connection or allow the chess.js CDN.</div>';
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = sources[index];
+    s.onload = function () {
+      const game = document.createElement('script');
+      game.src = 'script.js';
+      game.onload = function () {
+        const extra = document.createElement('script');
+        extra.src = 'upgrade.js';
+        document.body.appendChild(extra);
+      };
+      game.onerror = function () {
+        const board = document.getElementById('board');
+        if (board) board.innerHTML = '<div class="load-error">Daaba game script failed to load.</div>';
+      };
+      document.body.appendChild(game);
+    };
+    s.onerror = function () { loadChess(index + 1); };
+    document.head.appendChild(s);
+  }
+  loadChess(0);
+})();
+</script>
 </body>
 </html>
