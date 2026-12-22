@@ -23,3 +23,30 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,.sq:focus-visib
 .pick{gap:12px}
 .pick label{min-width:calc(50% - 8px);justify-content:space-between}
 @media(max-width:680px){.game-layout{grid-template-columns:minmax(0,1fr)}.board-column,.side-panel{max-width:100%}}
+
+/* Final layout + palette controls */
+.game-layout{display:grid;grid-template-columns:minmax(0,660px);justify-content:center;align-items:start;gap:18px}
+.board-column{width:100%;max-width:660px;margin-inline:auto}
+.board-wrap{width:100%;max-width:660px;margin-inline:auto}
+.side-panel{width:100%;max-width:660px;margin:0 auto}
+.presets{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pre{width:42px;height:42px;flex:0 0 42px;border-radius:9px;border:2px solid #ffffff44;box-shadow:0 2px 8px #0003;cursor:pointer}
+.pre.on{border:3px solid var(--accent);outline:2px solid #ffffff99;outline-offset:1px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.pick label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+input[type=color]{width:42px;height:32px;cursor:pointer}
+.sq.l{background:var(--light)!important}
+.sq.d{background:var(--dark)!important}
+@media(max-width:700px){.game-layout{grid-template-columns:minmax(0,1fr)}.board-column,.side-panel{max-width:100%}.pick{grid-template-columns:1fr 1fr}}
+
+/* Refined Staunton piece rendering */
+.pc{width:94%;height:94%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 1px #0007)}
+.pc svg{width:100%;height:100%;display:block;overflow:visible;stroke-linejoin:round;stroke-linecap:round}
+.pc.w svg{--pieceFill:url(#ivoryPiece);color:#6f7881;fill:var(--pieceFill);stroke:#66717b;stroke-width:1.35}
+.pc.b svg{--pieceFill:url(#ebonyPiece);color:#c2c8ce;fill:var(--pieceFill);stroke:#0c1117;stroke-width:1.5;filter:drop-shadow(0 1px 1px #0009)}
+.pc.w svg use,.pc.b svg use{fill:var(--pieceFill)}
+.pc.w{filter:drop-shadow(0 2px 1px #0007)}
+.pc.b{filter:drop-shadow(0 2px 2px #000a)}
+
+.pc.w svg{fill:url(#ivoryPiece);stroke:#68727c}
+.pc.b svg{fill:url(#ebonyPiece);stroke:#0c1117}
