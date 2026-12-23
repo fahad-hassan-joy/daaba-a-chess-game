@@ -1,77 +1,224 @@
-# ♟️ Daaba
+# ♟️ Daaba Chess
 
-A lightweight, browser-based chess game. Play against a computer opponent, share one device with a friend, or connect two phones directly over a hotspot or Wi-Fi. **No account, no backend, no install.**
+**A lightweight, feature-rich, browser-based chess game.**
+
+Play against a computer, challenge a friend on the same device, or connect two devices using WebRTC peer-to-peer multiplayer.
+
+No account. No backend. No database. No installation required.
 
 ---
 
 ## ✨ Features
 
-- 🤖 **Play vs Computer:** Choose your side (White or Black) and one of three difficulty levels. The AI uses **minimax search with alpha-beta pruning**.
-- 📱 **Same Device Mode:** Two players take turns on one screen.
-- 📡 **Peer-to-Peer Multiplayer:** Connect two devices over a local hotspot or Wi-Fi using **WebRTC**. Players exchange a short pairing code, and moves travel directly between the devices.
-- 🎨 **Customizable Board Colors:** Pick a preset theme or choose your own light squares, dark squares, and highlight color. Preferences are saved automatically in your browser.
-- ⚖️ **Full Chess Rules:** Castling, en passant, pawn promotion, check, checkmate, and draw detection, powered by `chess.js`.
-- 📐 **Responsive Design:** Works seamlessly on phones, tablets, and desktops, with crisp scalable SVG pieces.
+### ♟️ Chess Gameplay
+- **Play vs Computer:** Play against a local chess AI with five difficulty levels, from Beginner to Expert.
+- **Same Device Mode:** Two players can play on one screen.
+- **Peer-to-Peer Multiplayer:** Connect two devices using WebRTC and exchange moves directly.
+- **Full Chess Rules:** Castling, en passant, pawn promotion, check, checkmate, stalemate, and draw detection.
+- **Move History:** Review previous moves with undo and redo controls.
+- **Chess Clock:** Play with a chess timer.
+- **Move Hints:** Get assistance when deciding your next move.
+
+### 🤖 Computer AI
+- Local chess engine using minimax search.
+- Alpha-beta pruning to improve search efficiency.
+- Move ordering and quiescence search.
+- Positional evaluation for better decision-making.
+- Five selectable difficulty levels.
+
+*Note: This is a lightweight browser-based chess engine, not Stockfish.*
+
+### 🧩 Puzzle Training
+- Practice tactical chess positions.
+- Solve mate-in-one challenges.
+- Get hints when you need help.
+- Reveal solutions and move to the next puzzle.
+
+*The current version includes a small starter puzzle collection.*
+
+### 📚 Opening Explorer
+Explore popular chess openings and practice their main lines.
+
+Currently included:
+- Italian Game
+- Ruy Lopez
+- Sicilian Defense
+- French Defense
+- Caro-Kann Defense
+- Queen's Gambit
+- King's Indian Defense
+- English Opening
+- Scotch Game
+- London System
+
+Select an opening to load its moves onto the board and continue playing.
+
+*This is a curated opening collection, not a complete searchable opening database.*
+
+### 📊 Chess Analysis
+- Review played moves.
+- Compare moves against alternative candidate moves.
+- Identify possible inaccuracies, mistakes, and blunders.
+- Evaluate positions using the local chess search engine.
+
+*Analysis classifications are heuristic estimates, not official Stockfish evaluations.*
+
+### 🎨 Customization
+- Choose preset board themes.
+- Customize light and dark square colors.
+- Change highlight colors.
+- Save theme preferences automatically.
+- Enjoy scalable SVG chess pieces and responsive layouts.
+
+### 💾 Local Game Management
+- Save and resume games.
+- Import and export PGN.
+- Load positions using FEN.
+- Export and restore JSON backups.
+- Track basic local game statistics.
 
 ---
 
 ## 🚀 Getting Started
 
-Clone the repository and open `index.html` in your browser:
+### Option 1: Run Locally
+
+1. Download or clone the repository.
+2. Extract the project folder.
+3. Open `index.html` in a modern web browser.
+
+### Option 2: Run Using a Local Server
+
+Open a terminal inside the project folder and run:
 
 ```bash
-git clone <your-repo-url>
-cd daaba
+python -m http.server 8000
 ```
 
-> **Note:** Peer-to-peer play uses WebRTC, which requires a secure context (`https://` or `localhost`). Host the folder on GitHub Pages, or serve it locally:
+Then visit:
 
-```bash
-python3 -m http.server 8000
+```text
+http://localhost:8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+### Option 3: Deploy with GitHub Pages
+
+1. Upload the complete project folder to a GitHub repository.
+2. Open repository Settings.
+3. Navigate to Pages.
+4. Select your deployment branch and folder.
+5. Save and open the generated website URL.
+
+**Important:** Keep all project files together when deploying.
 
 ---
 
-## 📶 Playing Over a Hotspot
+## 📡 Peer-to-Peer Multiplayer
 
-1. 📲 Connect both devices to the **same hotspot or Wi-Fi network**.
-2. 🗂️ Open the **Hotspot / Online** tab on both devices.
-3. 🔑 **Player 1** selects **Create Game** and sends the generated code to Player 2.
-4. 🔗 **Player 2** selects **Join Game**, pastes the code, and sends back the generated reply code.
-5. ✅ **Player 1** pastes the reply code and selects **Connect**.
+Daaba supports direct device-to-device gameplay using WebRTC.
 
-- **Player 1** plays **White** ♔ and **Player 2** plays **Black** ♚.
-- ⚠️ *Tip:* Some mobile hotspots enable "AP Isolation," which blocks devices from talking to each other. If connection fails, use **Same Device Mode** instead.
+### How to Connect
+
+1. Connect both devices to the same Wi-Fi network or hotspot.
+2. Open the Hotspot / Online section on both devices.
+3. Player 1 selects **Create Game**.
+4. Share the generated connection code with Player 2.
+5. Player 2 selects **Join Game**, enters the code, and generates a reply code.
+6. Send the reply code back to Player 1.
+7. Player 1 enters the reply code and selects **Connect**.
+
+Once connected:
+- Player 1 controls White.
+- Player 2 controls Black.
+- Moves are exchanged through a WebRTC data channel.
+
+**Network note:** WebRTC connectivity depends on browser support and network configuration. Some networks require internet access for STUN connectivity. Certain hotspots may also block device-to-device communication through AP Isolation.
 
 ---
-## 📸 Screenshots
-![daaba a chess game Screenshot 1](<Screenshot of daaba a chess game.png>)
-![daaba a chess game Screenshot 2](<Screenshot of daaba a chess game (2).png>)
 
 ## 📂 Project Structure
 
 ```text
-daaba/
-├── index.html   # Page structure and SVG chess piece definitions
-├── style.css    # Layout, responsive board, and theme styles
-└── script.js    # Game logic, Minimax AI, theming, and WebRTC pairing
+daaba-upgrade/
+│
+├── index.html
+│   └── Main page structure, controls and chess piece artwork
+│
+├── style.css
+│   └── Layout, board styling, responsive design and themes
+│
+├── script.js
+│   └── Core chess gameplay, AI and multiplayer logic
+│
+├── upgrade.js
+│   └── Gameplay enhancements and additional controls
+│
+├── extras.js
+│   └── Puzzle Training, Opening Explorer, Analysis,
+│       local saves, PGN/FEN tools and statistics
+│
+├── README.md
+│   └── Project documentation
+│
+├── PIECE-ARTWORK.txt
+│   └── Chess artwork information
+│
+└── ASSET-NOTICE.txt
+    └── Asset and attribution information
 ```
 
 ---
 
 ## 🛠️ Built With
 
-- 🌐 **HTML5, CSS3 & Vanilla JavaScript**
-- ♟️ **[chess.js](https://github.com/jhlywa/chess.js)** — Move generation, validation, and game state rules
-- 🔌 **WebRTC Data Channels** — Serverless peer-to-peer multiplayer
+- **HTML5** — Page structure.
+- **CSS3** — Styling, responsive layouts and themes.
+- **Vanilla JavaScript** — Game logic and interactions.
+- **[chess.js](https://github.com/jhlywa/chess.js)** — Chess move generation, validation and game rules.
+- **WebRTC Data Channels** — Peer-to-peer multiplayer.
+- **LocalStorage** — Local game saves, settings and statistics.
 
 ---
 
-## 🗺️ Roadmap
+## 🔒 Privacy & Architecture
 
-- [ ] 📜 Move history and PGN game export
-- [ ] ⏱️ Customizable chess clock / timer
-- [ ] 👑 Piece selection modal for pawn promotion
-- [ ] 📴 Offline support as a Progressive Web App (PWA)
+Daaba is designed to work without a traditional backend.
+
+- No user registration or login.
+- No PHP or Node.js server.
+- No database required.
+- Game saves and preferences are stored locally in the browser.
+- JSON backups can be exported and restored manually.
+- Multiplayer uses WebRTC peer-to-peer connections.
+
+**Important technical limitations:**
+
+- The current chess.js dependency loads from a CDN, so an internet connection is required to load the game library.
+- WebRTC connectivity may require internet/STUN access depending on the network.
+- Local saves do not automatically synchronize between devices.
+- Global leaderboards, cloud accounts and online puzzle databases are not included.
+
+---
+
+## 🗺️ Future Improvements
+
+Potential future enhancements:
+
+- [ ] Larger puzzle database with multiple difficulty levels.
+- [ ] Advanced opening database and position search.
+- [ ] Stockfish-powered chess analysis.
+- [ ] Stronger AI with deeper search.
+- [ ] PGN game library and searchable game history.
+- [ ] Progressive Web App (PWA) and complete offline support.
+- [ ] More chess themes and piece styles.
+- [ ] Advanced player statistics and performance tracking.
+
+---
+
+## 📜 License
+
+Add your preferred open-source license here before distributing the project.
+
+---
+
+**Daaba Chess — Play. Learn. Improve.** ♟️
