@@ -2,6 +2,8 @@
 
 **A lightweight, feature-rich, browser-based chess game.**
 
+🌐 **Live Demo:** [Play Daaba Chess](https://fahad-hassan-joy.github.io/daaba-a-chess-game/)
+
 Play against a computer, challenge a friend on the same device, or connect two devices using WebRTC peer-to-peer multiplayer.
 
 No account. No backend. No database. No installation required.
