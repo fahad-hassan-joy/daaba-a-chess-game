@@ -1,1 +1,27 @@
-
+/* Daaba Chess — backend-free local tools. Uses the existing chess.js engine. */
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), STORE='daaba-local-platform-v1';
+const safe=(fn)=>{try{fn()}catch(e){console.warn('Daaba local feature:',e)}};
+function read(){try{return JSON.parse(localStorage.getItem(STORE))||{games:[],stats:{games:0,wins:0,draws:0,losses:0}}}catch(e){return {games:[],stats:{games:0,wins:0,draws:0,losses:0}}}}
+function write(x){try{localStorage.setItem(STORE,JSON.stringify(x))}catch(e){alert('Device storage is full. Export a backup and remove older saved games.')}}
+function stats(){const s=read().stats||{};[['statGames','games'],['statWins','wins'],['statDraws','draws']].forEach(([id,k])=>{if($(id))$(id).textContent=s[k]||0})}
+function snapshot(){return {pgn:G.pgn(),fen:G.fen(),mode,level:$('lvl').value,side:$('side').value,time:+$('timeControl').value,savedAt:new Date().toISOString()}}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('saveGameBtn')?.addEventListener('click',()=>{const d=read(),g=snapshot();g.id=Date.now();d.games.unshift(g);d.games=d.games.slice(0,40);write(d);alert('Game saved on this device.');});
+$('restoreGameBtn')?.addEventListener('click',()=>{const d=read(),g=d.games[0];if(!g){alert('No saved game found yet.');return}if(!G.load_pgn(g.pgn||'')){alert('The saved game could not be restored.');return}mode=g.mode||'ai';$('lvl').value=g.level||'2';$('side').value=g.side||'w';$('timeControl').value=String(g.time||0);myColor=g.side||'w';['ai','local','online'].forEach(k=>{const tab=$('t-'+k);if(tab){tab.classList.toggle('on',k===mode);tab.setAttribute('aria-selected',k===mode?'true':'false')}});$('aiopts').style.display=mode==='ai'?'flex':'none';$('online').style.display=mode==='online'?'flex':'none';last=G.history({verbose:true}).slice(-1)[0]||null;sel=null;targets=[];render();$('hintText').textContent='Last saved game restored.';$('hintText').classList.remove('hid');});
+$('importPgnBtn')?.addEventListener('click',()=>$('pgnFileInput').click());
+$('pgnFileInput')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const t=await f.text();G.reset();if(!G.load_pgn(t))throw Error('Invalid PGN');last=G.history({verbose:true}).slice(-1)[0]||null;sel=null;targets=[];render();$('hintText').textContent='PGN imported successfully.';$('hintText').classList.remove('hid')}catch(err){alert('Could not import this PGN file.')}e.target.value=''});
+$('fenBtn')?.addEventListener('click',()=>{const fen=prompt('Paste a valid FEN position:');if(!fen)return;try{if(!G.load(fen))throw Error();last=null;sel=null;targets=[];render();$('hintText').textContent='FEN position loaded. This starts from the imported position.';$('hintText').classList.remove('hid')}catch(e){alert('Invalid FEN position. Please check the six FEN fields.')}});
+$('backupBtn')?.addEventListener('click',()=>{const data={format:'Daaba Chess local backup',version:1,platform:read(),theme:localStorage.getItem('daaba-theme-v4'),lastGame:localStorage.getItem('daaba-last-game')};download('daaba-backup.json',JSON.stringify(data,null,2),'application/json')});
+$('restoreBackupBtn')?.addEventListener('click',()=>$('backupFileInput').click());
+$('backupFileInput')?.addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='Daaba Chess local backup'||!d.platform)throw Error('Invalid backup');write(d.platform);if(d.theme)localStorage.setItem('daaba-theme-v4',d.theme);if(d.lastGame)localStorage.setItem('daaba-last-game',d.lastGame);stats();alert('Backup restored on this device. Reload the page to apply all saved preferences.')}catch(err){alert('This is not a valid Daaba backup file.')}e.target.value=''});
+// Record a finished game once, without requiring an account or server.
+let recordedFen='';const baseRender=window.render;
+window.render=function(){baseRender();if(G.game_over()){const fen=G.fen();if(recordedFen!==fen){recordedFen=fen;const d=read();d.stats=d.stats||{games:0,wins:0,draws:0,losses:0};d.stats.games++;if(G.in_draw())d.stats.draws++;else{const winner=G.turn()==='w'?'b':'w';if(mode==='local')d.stats[winner==='w'?'wins':'losses']++;else d.stats[winner===myColor?'wins':'losses']++}write(d);stats()}}};
+// Keep the depth toggle independent of game rules.
+const depthBtn=document.createElement('button');depthBtn.type='button';depthBtn.className='text-btn';depthBtn.id='depthToggle';depthBtn.textContent='Board depth effect  +';$('theme')?.after(depthBtn);depthBtn.addEventListener('click',()=>{const on=$('.board-wrap').classList.toggle('depth-mode');depthBtn.textContent='Board depth effect  '+(on?'−':'+')});
+// Ask the player to choose a promotion piece and pass it through the normal game wrapper.
+const daabaWrappedPlay=window.play;window.play=function(from,to,remote,promotion){const p=G.get(from);let promote=promotion||'q';if(!remote&&!(mode==='ai'&&G.turn()!==myColor)&&p&&p.type==='p'&&((p.color==='w'&&to.endsWith('8'))||(p.color==='b'&&to.endsWith('1')))){const choice=(prompt('Promote pawn to: Q = Queen, R = Rook, B = Bishop, N = Knight','Q')||'Q').toLowerCase();promote=({q:'q',r:'r',b:'b',n:'n'})[choice]||'q';}return daabaWrappedPlay(from,to,remote,promote)};
+stats();
+})();
