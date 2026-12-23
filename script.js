@@ -1,7 +1,7 @@
 const G = new Chess();
 const VAL = {p:100,n:320,b:330,r:500,q:900,k:0};
 let mode='ai', myColor='w', sel=null, targets=[], last=null, thinking=false;
-let pc=null, ch=null, connected=false;
+let pc=null, ch=null, connected=false, daabaQDepth=7;
 const $ = id => document.getElementById(id);
 
 function flipped(){ return (mode==='ai'||mode==='online') && myColor==='b'; }
@@ -74,47 +74,76 @@ function play(from,to,fromRemote,promotion){
 }
 
 function evaluate(){
-  let s=0; const bd=G.board();
+  let s=0,material=0;const bd=G.board(),counts={w:{b:0},b:{b:0}},pawns={w:[],b:[]};
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=bd[r][c];if(!p)continue;if(p.type!=='k')material+=VAL[p.type];if(p.type==='b')counts[p.color].b++;if(p.type==='p')pawns[p.color].push({r,c});}
+  const endgame=material<2600;
   for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-    const p=bd[r][c]; if(!p) continue;
-    let v=VAL[p.type];
-    const cen=3.5-Math.max(Math.abs(3.5-r),Math.abs(3.5-c));
-    if(p.type==='p') v+=(p.color==='w'?6-r:r-1)*6+cen*2;
-    else if(p.type==='n'||p.type==='b') v+=cen*8;
-    else if(p.type==='q') v+=cen*2;
+    const p=bd[r][c];if(!p)continue;
+    let v=VAL[p.type],advance=p.color==='w'?6-r:r-1;
+    const center=3.5-Math.max(Math.abs(3.5-r),Math.abs(3.5-c));
+    if(p.type==='p'){
+      v+=advance*7+center*2;
+      const blocked=pawns[p.color==='w'?'b':'w'].some(x=>Math.abs(x.c-c)<=1&&(p.color==='w'?x.r<r:x.r>r));
+      if(!blocked)v+=Math.max(0,advance)*5;
+    }else if(p.type==='n')v+=center*11;
+    else if(p.type==='b')v+=center*8;
+    else if(p.type==='q')v+=center*3;
+    else if(p.type==='r'){
+      const ownPawn=pawns[p.color].some(x=>x.c===c),enemyPawn=pawns[p.color==='w'?'b':'w'].some(x=>x.c===c);
+      if(!ownPawn&&!enemyPawn)v+=18;else if(!ownPawn)v+=9;
+    }else if(p.type==='k'){
+      if(endgame)v+=center*13;
+      else v-=center*8+(p.color==='w'?Math.abs(7-r):Math.abs(r))*3;
+    }
     s+=p.color==='w'?v:-v;
   }
+  if(counts.w.b>=2)s+=28;if(counts.b.b>=2)s-=28;
   return s;
 }
 function order(ms){ return ms.sort((a,b)=>(b.captured?VAL[b.captured]*10-VAL[b.piece]:0)-(a.captured?VAL[a.captured]*10-VAL[a.piece]:0)); }
-function search(d,al,be,max){
-  if(G.in_checkmate()) return max?-99999-d:99999+d;
+// Capture-only quiescence search reduces horizon blunders at leaf nodes.
+function quiescence(alpha,beta,max,ply){
+  if(G.in_checkmate()) return max?-100000+ply:100000-ply;
   if(G.in_draw()||G.in_stalemate()) return 0;
-  if(d===0) return evaluate();
-  const ms=order(G.moves({verbose:true}));
-  let best=max?-Infinity:Infinity;
+  const inCheck=G.in_check(),stand=evaluate();
+  if(ply>=daabaQDepth) return stand;
+  if(!inCheck){
+    if(max){if(stand>=beta)return beta;if(stand>alpha)alpha=stand;}
+    else{if(stand<=alpha)return alpha;if(stand<beta)beta=stand;}
+  }
+  const captures=order(G.moves({verbose:true}).filter(m=>inCheck||m.captured||m.promotion));
+  for(const m of captures){
+    G.move(m);const v=quiescence(alpha,beta,!max,ply+1);G.undo();
+    if(max){if(v>=beta)return beta;if(v>alpha)alpha=v;}
+    else{if(v<=alpha)return alpha;if(v<beta)beta=v;}
+  }
+  return max?alpha:beta;
+}
+function search(d,al,be,max){
+  if(G.in_checkmate()) return max?-100000-d:100000+d;
+  if(G.in_draw()||G.in_stalemate()) return 0;
+  if(d===0) return quiescence(al,be,max,0);
+  const ms=order(G.moves({verbose:true}));let best=max?-Infinity:Infinity;
   for(const m of ms){
-    G.move(m); const v=search(d-1,al,be,!max); G.undo();
-    if(max){ if(v>best)best=v; if(best>al)al=best; } else { if(v<best)best=v; if(best<be)be=best; }
-    if(be<=al) break;
+    G.move(m);const v=search(d-1,al,be,!max);G.undo();
+    if(max){if(v>best)best=v;if(best>al)al=best;}else{if(v<best)best=v;if(best<be)be=best;}
+    if(be<=al)break;
   }
   return best;
 }
 function aiMove(){
-  thinking=true; status();
+  thinking=true;status();
   setTimeout(()=>{
-    const depth=+$('lvl').value, white=G.turn()==='w';
-    const ms=order(G.moves({verbose:true}));
-    let bestM=null, bestV=white?-Infinity:Infinity;
+    const level=+$('lvl').value, depth=level===1?1:level===2?2:level===3?3:4, white=G.turn()==='w';
+    daabaQDepth=level===5?9:7;
+    const ms=order(G.moves({verbose:true}));let bestM=null,bestV=white?-Infinity:Infinity;
     for(const m of ms){
-      G.move(m);
-      let v=search(depth-1,-Infinity,Infinity,!white);
-      G.undo();
-      if(depth===1) v+=(Math.random()-.5)*80;
+      G.move(m);let v=search(depth-1,-Infinity,Infinity,!white);G.undo();
+      if(level===1)v+=(Math.random()-.5)*110;
+      else if(level===2)v+=(Math.random()-.5)*24;
       if(white?v>bestV:v<bestV){bestV=v;bestM=m}
     }
-    thinking=false;
-    if(bestM) play(bestM.from,bestM.to); else render();
+    thinking=false;if(bestM)play(bestM.from,bestM.to);else render();
   },30);
 }
 
