@@ -64,11 +64,11 @@ function clickSq(sq){
   } else { sel=null; targets=[]; }
   render();
 }
-function play(from,to,fromRemote){
-  const mv=G.move({from,to,promotion:'q'});
+function play(from,to,fromRemote,promotion){
+  const mv=G.move({from,to,promotion:promotion||'q'});
   if(!mv) return;
   last=mv; sel=null; targets=[];
-  if(mode==='online'&&!fromRemote&&ch&&ch.readyState==='open') ch.send(JSON.stringify({from,to}));
+  if(mode==='online'&&!fromRemote&&ch&&ch.readyState==='open') ch.send(JSON.stringify({from,to,promotion:mv.promotion||'q'}));
   render();
   if(mode==='ai'&&!G.game_over()&&G.turn()!==myColor) setTimeout(aiMove,60);
 }
@@ -169,7 +169,7 @@ function wire(c){
   c.onmessage=e=>{
     const d=JSON.parse(e.data);
     if(d.reset){newGame();return}
-    if(d.from) play(d.from,d.to,true);
+    if(d.from) play(d.from,d.to,true,d.promotion);
   };
 }
 $('bcreate').onclick=async()=>{
