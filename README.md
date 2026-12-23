@@ -217,10 +217,4 @@ Potential future enhancements:
 
 ---
 
-## 📜 License
-
-Add your preferred open-source license here before distributing the project.
-
----
-
 **Daaba Chess — Play. Learn. Improve.** ♟️
