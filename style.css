@@ -90,12 +90,11 @@ body{background:radial-gradient(ellipse at 50% -20%,var(--bg-glow) 0%,var(--bg) 
 .colour-grid input[type=color]{width:42px;height:30px;padding:2px;border:0;background:transparent;cursor:pointer}
 .load-error{display:grid;place-items:center;min-height:260px;padding:24px;text-align:center;color:#f3c46b;font:600 14px system-ui}
 
-/* Premium Staunton finish: carved profiles, polished material and board-safe sizing */
-.pc{width:94%;height:94%;isolation:isolate;filter:drop-shadow(0 2px 1px #0008) drop-shadow(0 5px 3px #0004)}
-.pc svg{overflow:visible;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill}
-.pc.w svg{fill:var(--piece-white,#f2ecdf)!important;stroke:color-mix(in srgb,var(--piece-white,#f2ecdf) 48%,#6c6255)!important;stroke-width:1.05}
-.pc.b svg{fill:var(--piece-black,#252727)!important;stroke:color-mix(in srgb,var(--piece-black,#252727) 55%,#050606)!important;stroke-width:1.15}
-.pc.w{filter:drop-shadow(0 2px 1px #0008) drop-shadow(0 4px 2px #0003)}
-.pc.b{filter:drop-shadow(0 2px 1px #000b) drop-shadow(0 5px 3px #0008)}
-.pc svg use{fill:inherit}
-@media(max-width:680px){.pc{width:92%;height:92%}}
+/* Daaba local platform additions */
+.extra-actions{margin-top:8px;display:flex;flex-wrap:wrap;gap:7px}
+.extra-actions .btn{flex:1 1 92px;min-width:0;font-size:12px;padding:10px 8px}
+.local-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;padding:12px;background:var(--panel2);border:1px solid rgba(255,255,255,.07);border-radius:13px;text-align:center}
+.local-stats div{display:flex;flex-direction:column;gap:3px}.local-stats strong{font-size:20px;color:var(--text)}.local-stats small{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.board-wrap.depth-mode{perspective:1000px}.board-wrap.depth-mode #board{transform:rotateX(3deg);transform-style:preserve-3d;box-shadow:0 22px 42px rgba(0,0,0,.38),0 5px 0 rgba(0,0,0,.22);transition:transform .25s,box-shadow .25s}.board-wrap.depth-mode .pc{filter:drop-shadow(2px 5px 3px rgba(0,0,0,.34));transform:translateY(-2px)}
+#board .pc{transition:transform .16s ease,filter .16s ease}#board .sq:hover .pc{transform:translateY(-3px)}
+@media(max-width:560px){.extra-actions .btn{font-size:11px;padding:9px 5px}.local-stats{margin:10px 0}}
