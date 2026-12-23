@@ -89,3 +89,13 @@ body{background:radial-gradient(ellipse at 50% -20%,var(--bg-glow) 0%,var(--bg) 
 .colour-grid label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--panel2)}
 .colour-grid input[type=color]{width:42px;height:30px;padding:2px;border:0;background:transparent;cursor:pointer}
 .load-error{display:grid;place-items:center;min-height:260px;padding:24px;text-align:center;color:#f3c46b;font:600 14px system-ui}
+
+/* Premium Staunton finish: carved profiles, polished material and board-safe sizing */
+.pc{width:94%;height:94%;isolation:isolate;filter:drop-shadow(0 2px 1px #0008) drop-shadow(0 5px 3px #0004)}
+.pc svg{overflow:visible;stroke-linejoin:round;stroke-linecap:round;paint-order:stroke fill}
+.pc.w svg{fill:var(--piece-white,#f2ecdf)!important;stroke:color-mix(in srgb,var(--piece-white,#f2ecdf) 48%,#6c6255)!important;stroke-width:1.05}
+.pc.b svg{fill:var(--piece-black,#252727)!important;stroke:color-mix(in srgb,var(--piece-black,#252727) 55%,#050606)!important;stroke-width:1.15}
+.pc.w{filter:drop-shadow(0 2px 1px #0008) drop-shadow(0 4px 2px #0003)}
+.pc.b{filter:drop-shadow(0 2px 1px #000b) drop-shadow(0 5px 3px #0008)}
+.pc svg use{fill:inherit}
+@media(max-width:680px){.pc{width:92%;height:92%}}
