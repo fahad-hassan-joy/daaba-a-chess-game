@@ -13,52 +13,63 @@
 </head>
 <body>
 
-<!-- Sculpted Staunton chessmen: individual silhouettes, turned bases and material highlights -->
+<!-- Original Staunton-inspired sculpted chess-piece SVG set -->
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
- <defs>
-  <linearGradient id="ivoryPiece" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fffef8"/><stop offset=".24" stop-color="#f5f0e3"/><stop offset=".58" stop-color="#e1d8c5"/><stop offset=".82" stop-color="#c8bea9"/><stop offset="1" stop-color="#f7f1e4"/></linearGradient>
-  <linearGradient id="ebonyPiece" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#70716e"/><stop offset=".18" stop-color="#3e403f"/><stop offset=".48" stop-color="#171b1b"/><stop offset=".78" stop-color="#080b0c"/><stop offset="1" stop-color="#55524b"/></linearGradient>
-  <linearGradient id="pieceHighlight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".42" stop-color="#fff" stop-opacity=".08"/><stop offset=".72" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient>
-  <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
-  <filter id="pieceDepth" x="-35%" y="-25%" width="170%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="blur"/><feOffset in="blur" dy="2.4" result="offset"/><feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".38"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency=".035 .16" numOctaves="2" seed="8" result="grain"/><feColorMatrix in="grain" type="saturate" values="0" result="mono"/><feComponentTransfer in="mono" result="grainAlpha"><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer><feBlend in="SourceGraphic" in2="grainAlpha" mode="soft-light" result="textured"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="textured"/></feMerge></filter>
-  <symbol id="pc-p" viewBox="0 0 100 100">
-   <g filter="url(#pieceDepth)"><path d="M17 87 Q17 81 23 78 L31 75 Q36 72 37 66 L34 60 Q29 55 30 48 Q31 39 39 35 Q50 29 61 35 Q69 40 70 49 Q71 55 66 61 L63 66 Q64 72 70 75 L78 78 Q84 81 84 87 L84 92 H16Z"/>
-   <path d="M35 36 C31 30 31 22 35 16 C39 9 45 6 51 7 C60 8 66 16 66 24 C66 30 63 35 59 38 Q47 42 35 36Z"/>
-   <path d="M21 84 Q50 89 79 84 M31 76 Q50 81 69 76 M37 65 Q50 70 63 65 M37 37 Q50 42 63 37" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.1" opacity=".9"/>
-   <path d="M39 15 Q34 24 40 32" fill="none" stroke="url(#pieceHighlight)" stroke-width="3" stroke-linecap="round"/><ellipse cx="47" cy="12" rx="5" ry="2" fill="#fff" opacity=".22"/></g>
-  </symbol>
-  <symbol id="pc-r" viewBox="0 0 100 100">
-   <g filter="url(#pieceDepth)"><path d="M14 87 Q15 81 23 78 L30 75 V40 H25 V15 H39 V25 H46 V15 H54 V25 H61 V15 H75 V40 H70 V75 L78 78 Q85 81 86 87 V92 H14Z"/>
-   <path d="M33 42 H67 V73 H33Z"/><path d="M29 38 H71 M31 73 H69 M21 83 Q50 89 79 83" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.3"/>
-   <path d="M26 17 H38 V27 H46 V17 H54 V27 H62 V17 H74" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.4"/><path d="M39 46 V69 M43 45 V68" stroke="url(#pieceHighlight)" stroke-width="2" opacity=".7"/></g>
-  </symbol>
-  <symbol id="pc-n" viewBox="0 0 100 100">
-   <g filter="url(#pieceDepth)"><path d="M14 87 Q15 81 23 78 L31 75 Q34 68 41 64 Q32 57 27 46 Q22 34 28 22 Q34 10 47 8 Q60 6 69 15 Q76 22 73 31 Q82 38 85 51 Q88 63 78 70 L68 77 L78 79 Q85 82 86 88 V92 H14Z"/>
-   <path d="M31 28 Q37 15 49 15 Q61 15 66 27 L61 34 Q73 39 76 51 Q78 59 70 64 Q61 69 51 62 L43 55 Q34 47 31 38Z"/>
-   <path d="M37 25 Q44 17 54 20 Q62 22 64 30 L56 35 Q68 39 70 50 Q71 56 65 59 Q57 63 49 55 Q41 48 39 39Z" fill="url(#pieceHighlight)" opacity=".18"/>
-   <path d="M47 34 Q55 29 64 36 Q55 35 50 44 Q47 49 46 54" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.4"/><circle cx="58" cy="27" r="2.5" fill="#f7f4e9" stroke="none"/><path d="M32 68 Q48 76 68 69 M22 84 Q50 90 79 84" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.2"/></g>
-  </symbol>
-  <symbol id="pc-b" viewBox="0 0 100 100">
-   <g filter="url(#pieceDepth)"><path d="M15 87 Q16 81 24 78 L32 75 Q38 69 38 60 Q30 53 29 43 Q27 29 38 19 Q45 12 51 12 Q59 12 65 20 Q73 30 70 43 Q69 53 62 60 Q62 69 68 75 L77 78 Q84 81 85 87 V92 H15Z"/>
-   <path d="M51 8 C40 18 39 29 45 37 L40 44 L51 54 L62 44 L57 37 C63 28 61 17 51 8Z"/><path d="M51 12 L47 29 L52 36 L47 43 L51 49" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.5"/>
-   <path d="M38 59 Q51 66 64 59 M33 73 Q51 80 69 73 M22 84 Q51 90 78 84" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.2"/><path d="M51 9 L51 4" stroke="url(#pieceHighlight)" stroke-width="2"/></g>
-  </symbol>
-  <symbol id="pc-q" viewBox="0 0 100 100">
-   <g filter="url(#pieceDepth)"><path d="M13 87 Q14 81 23 78 L31 75 L27 42 L20 30 L35 39 L50 18 L65 39 L80 30 L73 42 L69 75 L77 78 Q86 81 87 87 V92 H13Z"/>
-   <path d="M30 45 Q50 54 70 45 L66 70 Q50 77 34 70Z"/><path d="M20 27 L35 35 L50 13 L65 35 L80 27" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.2"/>
-   <circle cx="20" cy="25" r="5.5"/><circle cx="35" cy="33" r="5"/><circle cx="50" cy="11" r="6"/><circle cx="65" cy="33" r="5"/><circle cx="80" cy="25" r="5.5"/>
-   <path d="M32 48 Q50 57 68 48 M35 71 Q50 77 65 71 M22 84 Q50 90 78 84" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.2"/></g>
-  </symbol>
-  <symbol id="pc-k" viewBox="0 0 100 100">
-   <g filter="url(#pieceDepth)"><path d="M14 87 Q15 81 23 78 L31 75 Q37 69 37 60 L31 45 H42 V32 H58 V45 H69 L63 60 Q63 69 69 75 L77 78 Q85 81 86 87 V92 H14Z"/>
-   <path d="M50 4 V34 M36 18 H64" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M50 5 V33 M37 18 H63" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.2" stroke-linecap="round"/>
-   <path d="M39 46 Q50 51 61 46 M36 60 Q50 67 64 60 M31 74 Q50 81 69 74 M21 84 Q50 90 79 84" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.2"/><path d="M43 34 Q50 38 57 34" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.5"/></g>
-  </symbol>
- </defs>
+  <defs>
+    <linearGradient id="ivoryPiece" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#f0f0ec"/><stop offset="1" stop-color="#b9c0c7"/>
+    </linearGradient>
+    <linearGradient id="ebonyPiece" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#626a73"/><stop offset=".42" stop-color="#303840"/><stop offset="1" stop-color="#10151b"/>
+    </linearGradient>
+    <linearGradient id="pieceHighlight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#ffffff" stop-opacity=".35"/>
+    </linearGradient>
+    <symbol id="pc-p" viewBox="0 0 100 100">
+      <path d="M16 84 Q18 78 25 76 L32 72 Q36 67 36 61 L34 56 Q30 51 31 46 Q31 40 37 37 Q42 34 50 34 Q58 34 63 38 Q69 43 67 50 Q66 54 63 57 L62 62 Q63 69 69 73 L77 76 Q83 79 84 84 L84 90 H16Z"/>
+      <path d="M39 34 C34 28 34 19 40 13 C46 7 55 7 61 13 C67 19 66 28 61 34 C55 38 45 38 39 34Z"/>
+      <path d="M22 82 Q50 86 78 82 M35 60 Q50 66 65 60 M40 36 Q50 40 60 36" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".65"/>
+      <path d="M40 14 Q34 24 42 31" fill="none" stroke="url(#pieceHighlight)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pc-r" viewBox="0 0 100 100">
+      <path d="M13 84 Q15 77 24 75 L30 72 V37 H25 V19 H39 V28 H47 V18 H55 V28 H63 V19 H77 V37 H71 V72 L78 75 Q85 78 87 84 V91 H13Z"/>
+      <path d="M34 40 H66 V70 H34Z"/><path d="M27 74 H73 M18 84 H82" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".7"/>
+      <path d="M29 22 V34 M39 22 V31 M61 22 V31 M71 22 V34" stroke="url(#pieceHighlight)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M38 44 V66" stroke="url(#pieceHighlight)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pc-n" viewBox="0 0 100 100">
+      <path d="M13 84 Q15 77 25 75 L31 72 Q32 65 38 60 Q30 51 27 40 Q24 26 34 17 Q42 9 56 12 Q68 14 73 24 L67 30 Q78 35 83 48 Q87 58 78 65 Q72 70 67 75 L79 78 Q85 81 86 88 H14Z"/>
+      <path d="M35 25 Q43 17 54 20 Q62 22 65 31 L57 36 Q68 39 73 49 Q76 56 69 61 Q61 66 51 60 L42 53 Q36 46 35 37Z"/>
+      <path d="M43 33 Q52 27 63 34 Q54 33 48 42 Q44 48 43 53" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".7"/>
+      <circle cx="57" cy="27" r="2.7" fill="currentColor"/><path d="M34 18 Q43 11 55 14" fill="none" stroke="url(#pieceHighlight)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M25 84 H76" stroke="currentColor" stroke-width="2.2" opacity=".6"/>
+    </symbol>
+    <symbol id="pc-b" viewBox="0 0 100 100">
+      <path d="M14 84 Q16 77 25 75 L33 71 Q38 65 38 57 Q31 50 31 41 Q31 26 43 17 Q50 12 57 17 Q69 26 69 41 Q69 50 62 57 Q62 65 67 71 L76 75 Q84 78 86 84 V91 H14Z"/>
+      <path d="M50 10 L44 19 L47 29 L42 39 L50 48 L58 39 L53 29 L57 19Z"/>
+      <path d="M49 13 L44 19 L47 29 L42 39 L50 48" fill="none" stroke="currentColor" stroke-width="2.4" opacity=".75"/>
+      <path d="M37 55 Q50 62 63 55 M27 78 Q50 84 73 78" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".65"/>
+      <path d="M43 18 Q36 32 42 45" fill="none" stroke="url(#pieceHighlight)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pc-q" viewBox="0 0 100 100">
+      <path d="M13 84 Q15 77 25 75 L32 71 L27 39 L20 29 L35 37 L50 17 L65 37 L80 29 L73 40 L68 71 L76 75 Q85 78 87 84 V91 H13Z"/>
+      <path d="M29 43 Q50 51 71 43 L66 68 Q50 75 34 68Z"/>
+      <circle cx="20" cy="25" r="5.5"/><circle cx="35" cy="33" r="5"/><circle cx="50" cy="13" r="6"/><circle cx="65" cy="33" r="5"/><circle cx="80" cy="25" r="5.5"/>
+      <path d="M31 46 Q50 54 69 46 M35 70 Q50 76 65 70 M20 84 H80" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".7"/>
+      <path d="M50 19 L41 37" stroke="url(#pieceHighlight)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pc-k" viewBox="0 0 100 100">
+      <path d="M13 84 Q15 77 25 75 L32 71 Q37 65 37 57 L30 42 H42 V30 H58 V42 H70 L63 57 Q63 65 68 71 L76 75 Q85 78 87 84 V91 H13Z"/>
+      <path d="M50 5 V34 M37 18 H63" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M50 8 V32 M39 19 H61" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M35 58 Q50 65 65 58 M27 77 Q50 83 73 77 M18 84 H82" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".7"/>
+      <path d="M43 32 Q50 35 57 32" fill="none" stroke="url(#pieceHighlight)" stroke-width="2.5"/>
+    </symbol>
+  </defs>
 </svg>
 
 <header class="topbar">
-  <a class="brand" href="#" aria-label="Daaba home"><span class="brand-mark">D</span><span>Daaba<span class="brand-dot"></span></span></a>
+  <a class="brand" href="#" aria-label="Daaba home"><span class="brand-mark">D</span><span>daaba<span class="brand-dot">.</span></span></a>
   <div class="top-actions"><span class="local-pill"><i></i> Local play</span><button class="icon-btn" id="soundBtn" title="Toggle sounds" aria-label="Toggle sounds">♫</button><button class="icon-btn" id="flipBtn" title="Flip board" aria-label="Flip board">⇅</button></div>
 </header>
 <main class="app-shell">
@@ -98,6 +109,14 @@
       </div>
       <div id="hintText" class="feedback hid"></div>
       <div class="panel-actions"><button class="btn primary" id="new">New game</button><button class="btn" id="pgnBtn">Export PGN</button></div>
+      <div class="panel-actions extra-actions">
+        <button class="btn" id="saveGameBtn">Save game</button><button class="btn" id="restoreGameBtn">Resume last</button>
+      </div>
+      <div class="panel-actions extra-actions">
+        <button class="btn" id="importPgnBtn">Import PGN</button><button class="btn" id="fenBtn">Load FEN</button>
+        <button class="btn" id="backupBtn">Backup data</button><button class="btn" id="restoreBackupBtn">Restore backup</button><input id="pgnFileInput" type="file" accept=".pgn,text/plain" hidden><input id="backupFileInput" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div class="local-stats" id="localStats"><div><strong id="statGames">0</strong><small>Games</small></div><div><strong id="statWins">0</strong><small>Wins</small></div><div><strong id="statDraws">0</strong><small>Draws</small></div></div>
       <button class="text-btn" id="themeToggle">Customize board & appearance <span>＋</span></button>
       <div id="theme" class="theme-panel hid">
         <div class="theme-section-title">Ready-made themes</div>
@@ -153,6 +172,7 @@
       game.onload = function () {
         const extra = document.createElement('script');
         extra.src = 'upgrade.js';
+        extra.onload = function () { const addon=document.createElement('script'); addon.src='extras.js'; document.body.appendChild(addon); };
         document.body.appendChild(extra);
       };
       game.onerror = function () {
